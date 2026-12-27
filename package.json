@@ -1,0 +1,7 @@
+{
+  "name": "mi-biblioteca",
+  "version": "10.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node app/compila.mjs" }
+}

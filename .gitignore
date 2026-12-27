@@ -1,0 +1,4 @@
+app/salida/
+.vercel/
+node_modules/
+.env*

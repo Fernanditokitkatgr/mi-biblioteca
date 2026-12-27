@@ -1,0 +1,129 @@
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14.5 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 20V6h4v14ZM8 20V3.500h4V20ZM13.5 20.300l3.3-13.5 3.8.9L17.3 21Z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6.5 3.500h11v17L12 16.2 6.5 20.500Z"/></symbol>
+  <symbol id="i-diary" viewBox="0 0 24 24"><path d="M5 3.500h14v17H5ZM9 3.500v17M12.5 8.500h3.500M12.5 12.500h3.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4.500 4.500h6v6h-6ZM13.500 4.500h6v6h-6ZM4.500 13.500h6v6h-6ZM13.500 13.500h6v6h-6Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.500v13M15 5.500v13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500Z"/></symbol>
+  <symbol id="i-year" viewBox="0 0 24 24"><path d="M4 20.500h16M6.5 17v-5M12 17V4.500M17.5 17V9"/></symbol>
+</defs></svg>
+<a class="skip" href="#estanteria">Ir a todos los libros</a>
+
+<header class="lobby">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="bar">
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V13a11 11 0 0 1 22 0v16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 29h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 26V14.5h3.6V26ZM14.3 26V11h3.6v15ZM19.3 26.2l2.3-11.4 3.3.7-2.3 11.3Z" fill="currentColor"/></svg>Mi biblioteca</p>
+    <div>
+      <button class="switch" type="button" data-action="light" id="light"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="btn btn--link only-wide" type="button" data-action="backup">Copia de seguridad</button>
+      <button class="btn btn--brass" type="button" data-action="add">Añadir libro</button>
+    </div>
+  </div>
+  <h1 id="headline"></h1>
+  <p class="read-pages" id="read-pages"></p>
+  <ul class="tally" id="tally" aria-label="Recuento de la biblioteca"></ul>
+  <div class="pick">
+    <div class="years" id="years" role="group" aria-label="Filtrar por año de lectura"></div>
+    <button class="btn btn--link" type="button" data-action="dates" id="date-them">Ponles fecha</button>
+  </div>
+  <div class="ledge">
+    <ul id="ledge" data-roving aria-label="Lomos de los libros leídos. Usa las flechas para recorrerlos"></ul>
+    <div class="arrows">
+      <button type="button" data-scroll="-1" aria-label="Ver libros anteriores"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button type="button" data-scroll="1" aria-label="Ver más libros"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="plank"></div>
+  </div>
+</header>
+
+<main class="case" id="estanteria" tabindex="-1">
+  <h2 class="sr-only">Todos los libros</h2>
+  <nav class="categories" id="categories" aria-label="Categorías"></nav>
+  <section class="corner" id="corner" aria-label="Mi año de lectura"></section>
+  <form class="filters" id="filters" role="search">
+    <input class="field" name="query" type="search" placeholder="Buscar título, autor o idea" aria-label="Buscar título, autor o idea" autocomplete="off">
+    <fieldset class="languages" id="languages"></fieldset>
+    <select class="field" name="status" aria-label="Estado">
+      <option value="">Cualquier estado</option>
+      <option value="Leído">Leídos</option>
+      <option value="En curso">Leyendo ahora</option>
+      <option value="Dejado a medias">A medias</option>
+      <option value="Pendiente">Quiero leer</option>
+    </select>
+    <select class="field" name="sort" aria-label="Orden dentro de cada balda">
+      <option value="">Orden de siempre</option>
+      <option value="title">Título, de la A a la Z</option>
+      <option value="rating">Mi nota, de mayor a menor</option>
+      <option value="readers">Nota de los lectores</option>
+      <option value="long">Los más largos</option>
+      <option value="short">Los más cortos</option>
+      <option value="date">Terminados recientemente</option>
+    </select>
+    <p class="count" id="count" role="status"></p>
+  </form>
+  <div id="shelves"></div>
+</main>
+
+<footer class="colophon">
+  <p>Tus notas y los libros que añadas se guardan solo en este navegador. Descarga una copia de seguridad de vez en cuando, sobre todo antes de cambiar de móvil u ordenador.</p>
+  <p class="version" id="version">Versión 10</p>
+  <div><button class="btn" type="button" data-action="backup">Copia de seguridad</button> <button class="btn btn--link" type="button" data-action="dates">Fechas de lectura</button></div>
+</footer>
+
+<main class="phone" id="phone">
+  <section class="view" id="view-libros"></section>
+  <section class="view" id="view-quiero" hidden></section>
+  <section class="view" id="view-diario" hidden></section>
+  <section class="view" id="view-ano" hidden></section>
+</main>
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <button type="button" data-tab="libros" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg>Libros</button>
+  <button type="button" data-tab="quiero"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg>Quiero leer</button>
+  <button type="button" data-action="add" class="plus" aria-label="Añadir libro"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <button type="button" data-tab="diario"><svg class="icon" aria-hidden="true"><use href="#i-diary"/></svg>Diario</button>
+  <button type="button" data-tab="ano"><svg class="icon" aria-hidden="true"><use href="#i-year"/></svg>Año</button>
+</nav>
+
+<dialog class="sheet" id="cats" aria-labelledby="cats-title"></dialog>
+<dialog class="sheet" id="finder" aria-labelledby="finder-title"></dialog>
+<dialog class="sheet" id="arrange" aria-labelledby="arrange-title"></dialog>
+<dialog class="reader" id="reader" aria-labelledby="reader-title"></dialog>
+<dialog class="sheet" id="card" aria-labelledby="card-title"></dialog>
+<dialog class="sheet" id="dates" aria-labelledby="dates-title">
+  <div class="grab"><i aria-hidden="true"></i><button type="button" class="round" data-action="close-dates" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <form>
+    <h2 id="dates-title">Fechas de lectura</h2>
+    <p>Añade el mes si lo recuerdas. Es opcional: con el año basta. Se guarda solo.</p>
+    <ul id="dates-list"></ul>
+    <div class="actions"><button class="btn btn--brass" type="button" data-action="close-dates">Listo</button></div>
+  </form>
+</dialog>
+<dialog class="recap" id="recap" aria-labelledby="recap-title"></dialog>
+<dialog class="draw" id="draw" aria-labelledby="draw-title"></dialog>
+<dialog class="sheet sheet--ask" id="goal" aria-labelledby="goal-title"></dialog>
+<dialog class="sheet" id="editor" aria-labelledby="editor-title"></dialog>
+<dialog class="sheet sheet--ask" id="ask" aria-labelledby="ask-title"></dialog>
+<dialog class="sheet sheet--ask" id="backup" aria-labelledby="backup-title">
+  <div class="grab"><i aria-hidden="true"></i><button type="button" class="round" data-action="close-backup" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div>
+    <h2 id="backup-title">Copia de seguridad</h2>
+    <p>Incluye tus opiniones, notas, fechas, citas, páginas, retos, portadas propias y los libros que hayas añadido o cambiado. También puedes restaurar aquí las copias de la primera versión.</p>
+    <p class="problem" role="alert" id="backup-problem"></p>
+    <div class="actions">
+      <button class="btn btn--link" type="button" data-action="close-backup">Cerrar</button>
+      <input class="sr-only" id="backup-file" type="file" accept="application/json,.json" tabindex="-1" aria-label="Archivo de copia">
+      <button class="btn" type="button" data-action="pick-backup">Restaurar copia</button>
+      <button class="btn btn--brass" type="button" data-action="export">Descargar copia</button>
+    </div>
+  </div>
+</dialog>

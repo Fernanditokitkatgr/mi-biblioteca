@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node app/compila.mjs",
+  "outputDirectory": "app/salida",
+  "rewrites": [{ "source": "/", "destination": "/mi-biblioteca.html" }]
+}
